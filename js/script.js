@@ -49,6 +49,21 @@ const acaiProduct = {
             ]
             
         },
+        { 
+            name: "Açaí com Ninho e Nutela", 
+            price: 10.00,
+            description: "O açaí é ideal para quem quer um lanche rápido e refrescante. Inclui duas opções de acompanhamentos.",
+            includedToppingsCount: 2,
+            availableIncludedToppings: [
+                { name: "Leite em pó" },
+                { name: "Granola" },
+                { name: "Banana" },
+                { name: "leite Condensado" },
+                { name: "Farinha de Amendoim " },
+                { name: "Sucrilhos" },
+                { name: "Chocoball" },
+            ]
+        },
     ],
     extras: [
         { name: "Creme de Ninho com Nutela", price: 3.00 },
