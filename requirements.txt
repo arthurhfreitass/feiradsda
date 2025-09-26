@@ -1,0 +1,9 @@
+Flask
+Flask-CORS
+gunicorn
+mercadopago
+python-dotenv
+schedule
+Flask-SQLAlchemy
+psycopg2-binary
+requests

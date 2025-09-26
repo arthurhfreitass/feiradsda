@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Açaí - Monte seu Pedido</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="product-header">
+        <img src="https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/groups/17201092386686c8b655b07.jpeg" alt="Açaí" class="product-header-image">
+        <div class="product-header-info">
+            <h1>Açaí do Terceirão</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="product-selection-card">
+            <p id="product-description" class="product-description"></p>
+            
+            <div class="options-container">
+                <div class="option-group">
+                    <h2>Escolha o Tamanho</h2>
+                    <div id="size-options" class="option-list"></div>
+                </div>
+                
+                <div id="included-group-container" class="option-group-controlled">
+                    <div class="option-group">
+                        <h2>Complementos Inclusos</h2>
+                        <p id="included-limit-text" class="small-text"></p>
+                        <div id="included-options" class="option-list"></div>
+                    </div>
+                </div>
+                
+                <div id="extras-group-container" class="option-group-controlled">
+                    <div class="option-group">
+                        <h2>Ingredientes Extras</h2>
+                        <div id="extra-options" class="option-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sticky-footer">
+                <div class="container-inner">
+                    <button id="add-to-cart-button" class="add-to-cart-button">
+                        Adicionar ao Carrinho <span id="add-to-cart-price">R$ 0,00</span>
+                    </button>
+                    <a href="cart.html" id="checkout-footer-button" class="checkout-footer-button">
+                        Finalizar Pedido
+                        <span id="cart-item-count" class="cart-item-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

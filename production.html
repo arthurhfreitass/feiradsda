@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produção do Pedido</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+    background: #7c3aed;
+    color: #fff;
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    }
+
+
+    .production-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .production-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .production-header h2 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: #4c1d95;
+    }
+
+    .production-status {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #fde047;
+      color: #78350f;
+    }
+
+    .info-list {
+      margin: 0.5rem 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 0.4rem 0.6rem;
+      margin-bottom: 0.4rem;
+      background: #f9fafb;
+      border-radius: 6px;
+      border-left: 4px solid #7c3aed;
+      font-size: 0.95rem;
+    }
+
+    /* NOVO: Estilo para cada item individual do pedido */
+    .item-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .item-card h4 {
+        color: #4c1d95;
+        margin-top: 0;
+        border-bottom: 2px solid #f4f6f9;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .call-client-button {
+      background-color: #10b981;
+      color: #fff;
+      margin-top: 1rem;
+    }
+
+    .call-client-button:hover {
+      background-color: #047857;
+    }
+
+    .close-button {
+      background-color: #dc2626;
+      color: #fff;
+      margin-top: 1rem;
+    }
+
+    .close-button:hover {
+      background-color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Produção do Pedido</h1>
+  </header>
+
+  <main class="production-container">
+    <section id="production-details" class="production-card"></section>
+    <section id="order-info" class="production-card"></section>
+    <div id="actions" class="production-card"></div>
+  </main>
+
+  <script>
+    const API_BASE = "https://sytem-loja-master.onrender.com";
+    const productionDetails = document.getElementById('production-details');
+    const orderInfo = document.getElementById('order-info');
+    const actions = document.getElementById('actions');
+    let order = null;
+
+    function getOrderIdFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('id');
+    }
+
+    async function fetchOrder(orderId) {
+      try {
+        const response = await fetch(`${API_BASE}/orders/${orderId}`);
+        if (!response.ok) throw new Error("Erro ao buscar pedido");
+        return await response.json();
+      } catch (err) {
+        console.error("❌ Erro:", err);
+        productionDetails.innerHTML = "<p>Erro ao carregar pedido.</p>";
+      }
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        await fetch(`${API_BASE}/orders/${orderId}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (err) {
+        console.error("❌ Erro ao atualizar status:", err);
+      }
+    }
+
+    /*
+     * NOVO: Renderiza todos os itens do pedido
+     * Agora itera sobre 'order.items' para exibir cada item separadamente.
+     */
+    function renderOrderInfo(order) {
+      let itemsHtml = ''; // Variável para armazenar o HTML de todos os itens
+
+      // Itera sobre cada item do array 'order.items'
+      order.items.forEach((item, index) => {
+        const itemNumber = index + 1;
+        const itemName = item?.name ?? `Item ${itemNumber}`; // Usa nome se existir
+
+        // Função auxiliar para formatar listas de ingredientes (toppings/extras)
+        const formatIngredients = (ingredients) => {
+          if (!Array.isArray(ingredients)) return "Nenhum";
+          
+          return ingredients
+            .map(t => (typeof t === "string" ? t : (t?.name ?? t)))
+            .filter(name => name)
+            .join(", ");
+        };
+        
+        const tamanho = item?.size?.name ?? (typeof item?.size === "string" ? item.size : "N/A");
+        const toppings = formatIngredients(item.toppings);
+        const extras = formatIngredients(item.extras);
+        
+        // Constrói o HTML para o item atual
+        itemsHtml += `
+          <div class="item-card">
+            <h4>${itemName}</h4>
+            <ul class="info-list">
+              <li><strong>Tamanho:</strong> ${tamanho}</li>
+              <li><strong>Essenciais:</strong> ${toppings}</li>
+              <li><strong>Extras:</strong> ${extras}</li>
+            </ul>
+          </div>
+        `;
+      });
+      
+      // Insere o HTML de todos os itens no elemento 'orderInfo'
+      orderInfo.innerHTML = `
+        <h3>Detalhes dos Itens</h3>
+        ${itemsHtml}
+      `;
+    }
+
+    function renderActions() {
+        actions.innerHTML = `
+        <button id="call-client-button" class="call-client-button">Chamar Cliente</button>
+        `;
+
+        document.getElementById("call-client-button").addEventListener("click", async () => {
+        await updateOrderStatus(order.id, "concluido");
+        alert("Cliente chamado!");
+        actions.innerHTML = `
+            <button id="close-page-button" class="close-button">Fechar Página</button>
+        `;
+
+        document.getElementById("close-page-button").addEventListener("click", () => {
+            // CORRIGIDO: Volta para a página anterior e força a atualização
+            window.location.href = 'cashier.html';
+        });
+        });
+    }
+
+    function renderProductionDetails(orderData) {
+      order = orderData;
+
+      productionDetails.innerHTML = `
+        <div class="production-header">
+          <h2>Pedido #${order.id}</h2>
+          <span class="production-status">${order.status.toUpperCase()}</span>
+        </div>
+      `;
+
+      renderOrderInfo(order);
+      renderActions();
+    }
+
+    async function loadOrderForProduction() {
+      const orderId = getOrderIdFromUrl();
+      if (!orderId) {
+        productionDetails.innerHTML = "<p>ID do pedido não informado.</p>";
+        return;
+      }
+
+      order = await fetchOrder(orderId);
+      if (!order) return;
+
+      if (order.status !== "em_preparacao") {
+        await updateOrderStatus(order.id, "em_preparacao");
+        order.status = "em_preparacao";
+      }
+
+      renderProductionDetails(order);
+    }
+
+    document.addEventListener("DOMContentLoaded", loadOrderForProduction);
+  </script>
+</body>
+</html>

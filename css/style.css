@@ -1,0 +1,626 @@
+/*
+    ======================================
+    Melhorias no estilo CSS
+    ======================================
+
+    - Uso de variáveis CSS para cores e espaçamento.
+    - Otimização e agrupamento de seletores.
+    - Comentários para melhor organização e leitura.
+*/
+
+/* Variáveis CSS para um estilo mais fácil de gerenciar */
+:root {
+    /* Cores */
+    --primary-color: #7A42E4;      /* Roxo principal */
+    --secondary-color: #38C759;    /* Verde para ações principais */
+    --accent-color: #FF5A5F;       /* Vermelho para destaque/alerta */
+    --text-color: #2D2D2D;         /* Cor de texto escura */
+    --light-text-color: #6D6D6D;   /* Cor de texto secundária */
+    --border-color: #E0E0E0;       /* Cor de borda suave */
+    --background-color: #F8F9FA;   /* Fundo da página */
+    --card-background: #FFFFFF;    /* Fundo de cartões */
+    
+    /* Sombras */
+    --shadow-small: 0px 4px 6px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0px 8px 12px rgba(0, 0, 0, 0.1);
+    
+    /* Espaçamento */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.header {
+    text-align: center;
+    background-color: var(--primary-color);
+    width: 100%;
+    color: #fff;
+    padding: var(--spacing-md) 0;
+    text-align: center;
+    box-shadow: var(--shadow-medium);
+}
+
+.container {
+    max-width: 650px;
+    width: 100%;
+    padding: var(--spacing-sm);
+    flex-grow: 1;
+}
+
+/*
+    ======================================
+    Estilos da Página de Seleção (index.html)
+    ======================================
+*/
+.product-header {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    box-shadow: var(--shadow-medium);
+}
+
+.product-header-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-header-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    padding: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+    color: #fff;
+}
+
+.product-header-info h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.product-selection-card {
+    padding-top: var(--spacing-md);
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 90px;
+}
+
+.product-image {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+}
+
+.product-description {
+    padding: 0 var(--spacing-md);
+    color: var(--light-text-color);
+    line-height: 1.5;
+}
+
+.options-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.option-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.option-group h2 {
+    font-size: 1.75rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.option-item:hover {
+    background-color: #F1F3F5;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-small);
+}
+
+.option-item.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(122, 66, 228, 0.4);
+}
+
+.option-item.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.option-name {
+    flex-grow: 1;
+}
+
+.option-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.option-radio, 
+.option-checkbox {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    margin-right: var(--spacing-sm);
+    transition: all 0.2s ease-in-out;
+}
+
+.option-radio {
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+}
+
+.option-checkbox {
+    border-radius: 4px;
+    border: 3px solid var(--border-color);
+}
+
+.option-radio:checked, 
+.option-checkbox:checked {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(122, 66, 228, 0.2);
+}
+
+.small-text {
+    font-size: 0.8em;
+    color: var(--light-text-color);
+    margin-top: -0.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+/*
+    ======================================
+    Rodapé Fixo (Sticky Footer)
+    ======================================
+*/
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background-color: var(--card-background);
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    z-index: 999;
+}
+
+.sticky-footer .container-inner {
+    width: 100%;
+    max-width: 650px;
+    padding: 0 var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/*
+    ======================================
+    Botões de Ação
+    ======================================
+*/
+.add-to-cart-button,
+.checkout-footer-button {
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    color: #fff;
+    padding: 1rem;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-to-cart-button {
+    background-color: var(--secondary-color);
+    justify-content: space-between;
+}
+
+.add-to-cart-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+
+.checkout-footer-button {
+    background-color: var(--primary-color);
+}
+
+.checkout-footer-button:hover {
+    background-color: #5a4abf;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+
+/* Contador de Itens do Carrinho */
+.cart-item-count {
+    background-color: var(--accent-color);
+    color: #fff;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*
+    ======================================
+    Estilos da Página do Carrinho (cart.html)
+    ======================================
+*/
+.cart-list-container {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.order-list,
+.cart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Estilo para cada item do carrinho na lista */
+.cart-item {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.cart-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #d0d0d0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.item-name {
+    font-weight: bold;
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+.item-price {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.item-details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.item-details li strong {
+    color: var(--text-color);
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--accent-color);
+    transition: transform 0.2s ease, color 0.2s ease;
+    opacity: 0.7;
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
+.remove-item:hover {
+    color: #c82333;
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 2rem;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-top: 1rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.cart-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.price {
+    color: var(--primary-color);
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.checkout-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.checkout-button:hover {
+    background-color: #5a4abf;
+}
+
+.back-button {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/*
+    ======================================
+    Estilos dos Modais
+    ======================================
+*/
+.modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: var(--shadow-medium);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.close-button {
+    float: right;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.payment-option {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.payment-option:hover {
+    background-color: #e2e6ea;
+}
+
+.order-code-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 1rem;
+}
+.option-group-controlled.hidden {
+    display: none;
+}
+/*
+    ======================================
+    Media Queries para Dispositivos Móveis
+    ======================================
+    
+    - Estilos aplicados para telas menores (smartphones).
+*/
+@media (max-width: 600px) {
+    body {
+        padding-top: 0;
+    }
+
+    .container {
+        padding: var(--spacing-xs);
+    }
+    
+    .product-selection-card {
+        padding-top: var(--spacing-sm);
+        padding-bottom: 90px;
+    }
+
+    .product-header-info h1 {
+        font-size: 2rem;
+    }
+
+    .product-header-image {
+        height: 180px;
+    }
+    
+    .option-group h2 {
+        font-size: 1.5rem;
+    }
+
+    .option-item {
+        padding: 1rem;
+    }
+
+    .option-radio, 
+    .option-checkbox {
+        width: 20px;
+        height: 20px;
+    }
+
+    .add-to-cart-button,
+    .checkout-footer-button {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+
+    /* Ajustes específicos para o carrinho em mobile */
+    .cart-list-container {
+        padding: var(--spacing-xs);
+    }
+    
+    .cart-actions {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
