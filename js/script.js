@@ -52,8 +52,7 @@ const acaiProduct = {
     ],
     extras: [
         { name: "Creme de Ninho com Nutela", price: 3.00 },
-        { name: "M&M", price: 3.00 },
-        { name: "JuJuba", price: 3.00 }
+        { name: "M&M", price: 2.00 },
     ]
 };
 
